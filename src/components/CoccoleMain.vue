@@ -48,33 +48,23 @@
               営業スケジュールは下記の予定です。
             </p>
           </div>
-          <div class="col-md-4">
-            <figure>
-              <img
-                src="@/assets/images/schedule/202610.jpg"
-                class="img-responsive"
-                loading="lazy"
-                alt="営業カレンダー(10月)"
-              />
-            </figure>
-          </div>
-          <div class="col-md-4">
-            <figure>
-              <img
-                src="@/assets/images/schedule/202611.jpg"
-                class="img-responsive"
-                loading="lazy"
-                alt="営業カレンダー(11月)"
-              />
-            </figure>
-          </div>
-          <div class="col-md-4">
+          <div class="col-md-6">
             <figure>
               <img
                 src="@/assets/images/schedule/202612.jpg"
                 class="img-responsive"
                 loading="lazy"
                 alt="営業カレンダー(12月)"
+              />
+            </figure>
+          </div>
+          <div class="col-md-6">
+            <figure>
+              <img
+                src="@/assets/images/schedule/202701.jpg"
+                class="img-responsive"
+                loading="lazy"
+                alt="営業カレンダー(1月)"
               />
             </figure>
           </div>
