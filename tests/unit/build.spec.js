@@ -1,9 +1,10 @@
 import path from 'path';
 import fs from 'fs';
+import { describe, it, expect } from 'vitest';
 
 describe('Project build artifacts', () => {
   it('dist folder and index.html should exist after build', () => {
-    const projectRoot = path.resolve(__dirname, '../../');
+    const projectRoot = path.resolve(import.meta.dirname, '../../');
     const distPath = path.join(projectRoot, 'dist');
     const indexPath = path.join(distPath, 'index.html');
 
