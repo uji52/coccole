@@ -17,7 +17,7 @@ export default [
   ...pluginVue.configs['flat/essential'],
   {
     languageOptions: {
-      ecmaVersion: 2021,
+      ecmaVersion: 'latest',
       sourceType: 'module',
       globals: {
         ...globals.browser,
@@ -31,15 +31,6 @@ export default [
       'quotes': ['warn', 'single'],
       'semi': ['warn', 'always'],
       'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }]
-    }
-  },
-  {
-    files: ['tests/**/*.js'],
-    languageOptions: {
-      globals: {
-        ...globals.jest,
-        jest: 'readonly'
-      }
     }
   }
 ];

@@ -1,4 +1,5 @@
 import { config } from '@vue/test-utils';
+import { vi } from 'vitest';
 
 // グローバルコンポーネントの設定
 // router-linkをスタブとして登録し、ルーティングのテストを簡素化
@@ -18,5 +19,5 @@ config.global.mocks = {
 };
 
 // テスト環境のセットアップ
-// CSS.supportsがJest環境で未定義のため、モックを提供
-global.CSS = { supports: jest.fn(() => false) };
+// CSS.supportsがjsdom環境で未定義のため、モックを提供
+globalThis.CSS = { supports: vi.fn(() => false) };

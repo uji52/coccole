@@ -25,6 +25,12 @@ export default defineConfig(async () => {
         '@': path.resolve(import.meta.dirname, 'src'),
       },
     },
+    test: {
+      environment: 'jsdom',
+      globals: true,
+      setupFiles: ['./tests/unit/setup.js'],
+      include: ['tests/unit/**/*.spec.js'],
+    },
     css: {
       preprocessorOptions: {
         scss: {

@@ -1,35 +1,42 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { shallowMount } from '@vue/test-utils';
 import App from '@/App.vue';
 
-jest.mock('@/components/CoccoleHead.vue', () => ({
-  name: 'CoccoleHead',
-  template: '<div class="mockedHead"></div>',
-  props: ['msg'],
+vi.mock('@/components/CoccoleHead.vue', () => ({
+  default: {
+    name: 'CoccoleHead',
+    template: '<div class="mockedHead"></div>',
+    props: ['msg'],
+  },
 }));
 
-jest.mock('@/components/CoccoleMain.vue', () => ({
-  name: 'CoccoleMain',
-  template: '<div class="mockedMain"></div>',
-  props: ['msg'],
+vi.mock('@/components/CoccoleMain.vue', () => ({
+  default: {
+    name: 'CoccoleMain',
+    template: '<div class="mockedMain"></div>',
+    props: ['msg'],
+  },
 }));
 
-jest.mock('@/components/CoccoleFoot.vue', () => ({
-  name: 'CoccoleFoot',
-  template: '<div class="mockedFoot"></div>',
-  props: ['msg'],
+vi.mock('@/components/CoccoleFoot.vue', () => ({
+  default: {
+    name: 'CoccoleFoot',
+    template: '<div class="mockedFoot"></div>',
+    props: ['msg'],
+  },
 }));
 
-jest.mock('@/assets/images/logo/Coccole_logo-04.png', () => 'test-file-stub');
-jest.mock('@/assets/images/logo/Coccole_logo-06.png', () => 'test-file-stub');
-jest.mock('@/assets/images/shop/Shop_003.jpg', () => 'test-file-stub');
-jest.mock('@/assets/images/shop/Shop_002.jpg', () => 'test-file-stub');
-jest.mock('@/assets/images/pan/002.jpg', () => 'test-file-stub');
-jest.mock('@/assets/images/pan/003.jpg', () => 'test-file-stub');
-jest.mock('@/assets/images/pan/004.jpg', () => 'test-file-stub');
-jest.mock('@/assets/images/pan/021.jpg', () => 'test-file-stub');
-jest.mock('@/assets/images/pan/006.jpg', () => 'test-file-stub');
-jest.mock('@/assets/images/pan/010.jpg', () => 'test-file-stub');
-jest.mock('@/assets/images/pan/012.jpg', () => 'test-file-stub');
+vi.mock('@/assets/images/logo/Coccole_logo-04.png', () => ({ default: 'test-file-stub' }));
+vi.mock('@/assets/images/logo/Coccole_logo-06.png', () => ({ default: 'test-file-stub' }));
+vi.mock('@/assets/images/shop/Shop_003.jpg', () => ({ default: 'test-file-stub' }));
+vi.mock('@/assets/images/shop/Shop_002.jpg', () => ({ default: 'test-file-stub' }));
+vi.mock('@/assets/images/pan/002.jpg', () => ({ default: 'test-file-stub' }));
+vi.mock('@/assets/images/pan/003.jpg', () => ({ default: 'test-file-stub' }));
+vi.mock('@/assets/images/pan/004.jpg', () => ({ default: 'test-file-stub' }));
+vi.mock('@/assets/images/pan/021.jpg', () => ({ default: 'test-file-stub' }));
+vi.mock('@/assets/images/pan/006.jpg', () => ({ default: 'test-file-stub' }));
+vi.mock('@/assets/images/pan/010.jpg', () => ({ default: 'test-file-stub' }));
+vi.mock('@/assets/images/pan/012.jpg', () => ({ default: 'test-file-stub' }));
 
 describe('App.vue', () => {
   let wrapper;
@@ -65,7 +72,7 @@ describe('App.vue', () => {
   it('handles missing components gracefully', () => {
     // Mock console.error to prevent error output during test
     const originalConsoleError = console.error;
-    console.error = jest.fn();
+    console.error = vi.fn();
 
     const unavailableComponent = {
       name: 'UnavailableComponent',
@@ -89,9 +96,9 @@ describe('App.vue', () => {
   });
 
   it('renders with different msg prop values', () => {
-    const mockHead = jest.fn();
-    const mockMain = jest.fn();
-    const mockFoot = jest.fn();
+    const mockHead = vi.fn();
+    const mockMain = vi.fn();
+    const mockFoot = vi.fn();
 
     const wrapper = shallowMount(App, {
       global: {
